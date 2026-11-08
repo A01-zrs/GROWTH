@@ -444,5 +444,6 @@ class happy():
         self.window.mainloop()
 
 
-h = happy()
-h.log()
+if __name__=="__main__":
+    h = happy()
+    h.log()
