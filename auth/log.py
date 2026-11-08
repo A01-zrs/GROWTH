@@ -1,28 +1,10 @@
 from tkinter import *
 from .verify import main
+from .triger import backend
 from time import *
 from sqlite3 import *
 
-class backend(main):
-    def __init__(self,root):
-        super().__init__()
-        self.root=root
-    def log_verify(self,username,password ,label):
 
-        if self.check(username=username,password=password)==101:
-            lgs="login was successful"
-            if self.access(username=username)==501:
-
-                label.config(text="Login successful", fg="green")
-                self.root.after(3000, self.root.destroy)
-
-            elif self.access(username=username)==502:
-                label.config(text="Login successful", fg="green")
-                self.root.after(3000, self.root.destroy)
-        else:
-
-                label.config(text="access denied", fg="red")
-                self.root.after(3000 ,lambda :label.config(text="") )
                 
 
 
@@ -288,6 +270,8 @@ class happy():
     def sign_in(self):
         self.clear_root()
 
+        self.label2 =Label(self.window ,text="")
+        self.label2.pack()
         self.label1 = Label(self.window, text="SIGN IN")
         self.label1.pack()
         self.form_frame = Frame(self.window)
@@ -350,7 +334,12 @@ class happy():
             column=1
         )
 
-        submit = Button(self.window, text="submit")
+        submit = Button(self.window, text="submit",
+                        command=lambda:backend(self.window).sign_up(
+                            self.sign_username.get(),
+                            self.newpass.get()
+                            ,self.verify_pass.get()
+                            ,self.label2))
         submit.pack()
 
         back=Button(
@@ -372,7 +361,7 @@ class happy():
         in logic when u get an error it would also be shown on this part 
         """
         self.clear_root()
-        self.showerror=Label(self.window,text="a",fg="Red")
+        self.showerror=Label(self.window,text="",fg="Red")
         self.showerror.pack()
 
         self.label = Label(

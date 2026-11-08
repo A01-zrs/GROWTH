@@ -1,3 +1,5 @@
 auth/chat GPT
 data.db
-*pyc
+*pyc 
+*txt
+auth/log_fixed.py

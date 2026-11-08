@@ -1,0 +1,18 @@
+error codes
+___________authentication______
+101 access granted
+102 user doesn't exist
+103 wrong password
+___________sign up____________
+201 sign up password validation failed
+202 sign up successfuly
+204 user already exist
+_______password management______
+401 password changed successfuly
+402 password change authorization failed
+_______user management______
+301 username already taken
+302 username changed successfuly
+___________user access level______
+502 normal user
+501 super user
