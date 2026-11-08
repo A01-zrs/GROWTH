@@ -60,7 +60,19 @@ class main:
         else:
             return 401            
 
+    def access(self,username,password):
+        if self.check(username=username,password=password)==101:
+
+            access_type=self.curser.execute(
+                "select status from users where username=?",
+                (username,)).fetchone()
+            if access_type!="superuser":
+                return 502
+            elif access_type=="superuser":
+                return 501
+        else:
+            return self.check(username=username,password=password)
     def end(self):
         self.connected.close()
     
-
+print(main().access("ahura","12"))
