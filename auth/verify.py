@@ -7,31 +7,60 @@ class main:
 
         self.curser.execute(
             """create table if not exists users(
-                id INTEGER PRIMERY KEY  ,
-                username text,
-                password text,
-                status text
-            )""")
+            username text primary key,
+            password TEXT,status text);""")
         self.connected.commit()
 
-    def id_check(self):
-        self.curser.execute(
-            """
-            select coalesce(max(ID),0)+1 from users
-            """)
-        
-        return self.curser.fetchone()[0]
+
 
     def add(self ,username,passworld,password_check,status="normal"):
         if passworld==password_check:
-            self.curser.execute("""
-                                insert into users (id,username,password,status)
-                                values(?,?,?,?)
-                                """,(self.id_check(),username,passworld,status))
-            self.connected.commit()
+            try:    
+                self.curser.execute("""
+                                    insert into users (username,password,status)
+                                    values(?,?,?)
+                                    """,(username,passworld,status))
+                self.connected.commit()
+                return 202
+            except:
+                return 204
+        else:
+            return 201
+    def check(self,username,password):
+        try:
+            passw=self.curser.execute("select password from users where username =?",
+                                      (username,)).fetchone()[0]
+            if passw==password:
+                return 101
+            else:
+                return 103
+            
+        except:
+            return 102
+    def cn(self ,username ,username_check,password):
+        if self.check(username,password)==101:
+            try:
+                self.curser.execute("UPDATE users SET username=? WHERE username=?",
+                                    (username_check,username))
+                self.connected.commit()
+                return 302
+            except:     
+                return 301
+        else:
+            return 102
+    def cp(self,username,password,npassword,npassword_check):
+        if npassword==npassword_check:
+            if self.check(username=username,password=password):
+                self.curser.execute("UPDATE users set password=? WHERE username=?"
+                                    ,(npassword,username))
+                self.connected.commit()
+                return 402
+            else:
+                return 102
+        else:
+            return 401            
+
     def end(self):
         self.connected.close()
+    
 
-obj=main()
-obj.add("ahura","asd","asd")
-obj.end()
