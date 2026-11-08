@@ -3,7 +3,7 @@ import auth.log
 import auth.verify
 import admin.admin_product_MNG
 import admin.admin_user_MNG
-from tkinter import *
+
 
 class luanch:
     def __init__(self ):

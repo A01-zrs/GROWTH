@@ -1,4 +1,31 @@
 from tkinter import *
+from .verify import main
+from time import *
+from sqlite3 import *
+
+class backend(main):
+    def __init__(self,root):
+        super().__init__()
+        self.root=root
+    def log_verify(self,username,password ,label):
+
+        if self.check(username=username,password=password)==101:
+            lgs="login was successful"
+            if self.access(username=username)==501:
+
+                label.config(text="Login successful", fg="green")
+                self.root.after(3000, self.root.destroy)
+
+            elif self.access(username=username)==502:
+                label.config(text="Login successful", fg="green")
+                self.root.after(3000, self.root.destroy)
+        else:
+
+                label.config(text="access denied", fg="red")
+                self.root.after(3000 ,lambda :label.config(text="") )
+                
+
+
 
 
 class cn_cp:
@@ -234,6 +261,7 @@ class happy():
         self.var_sign = BooleanVar()
         self.var_sign2 = BooleanVar()
 
+
     def clear_root(self):
                 for widget in self.window.winfo_children():
                     widget.destroy()
@@ -403,7 +431,7 @@ class happy():
             self.window,
             text="submit",
             activebackground="green",
-            command=self.window.destroy
+            command=lambda :backend(self.window).log_verify(self.username.get(),self.pentry.get(),self.showerror)
         )
         submit.pack(pady=10)
 
@@ -442,6 +470,8 @@ class happy():
         )
 
         self.window.mainloop()
+
+
 
 
 if __name__=="__main__":
