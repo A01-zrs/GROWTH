@@ -35,8 +35,8 @@ class cn_cp:
 
     def CP(self):
         self.clear_root()
-        self.showerror_CN=Label(self.window,text="")
-        self.showerror_CN.pack()
+        self.showerror_Cp=Label(self.window,text="")
+        self.showerror_Cp.pack()
         #idw
         labeluseless=Label(self.window,text="Change Password")
         labeluseless.pack()
@@ -140,7 +140,15 @@ class cn_cp:
             column=1
         )
         #submit
-        self.submit_CP=Button(self.window,text="submit")
+        self.submit_CP=Button(self.window,
+                              text="submit",
+                              command=lambda :backend(self.window).change_pass(
+                                  username=self.CPusername.get(),
+                                  password=self.currentpass.get(),
+                                  newpassword=self.C_pass.get(),
+                                  con_newpassword=self.confirm_pass.get(),
+                                  label=self.showerror_Cp,
+                                  rturn=self.back_login))
         self.submit_CP.pack()
         Button(
             self.window,
@@ -151,8 +159,8 @@ class cn_cp:
     def CN(self):
         self.clear_root()
         #idw
-        self.showerror_CP=Label(self.window,text="")
-        self.showerror_CP.pack()
+        self.showerror_CN=Label(self.window,text="")
+        self.showerror_CN.pack()
         #label
         labeluseless=Label(self.window,text="Change name")
         labeluseless.pack()
@@ -211,7 +219,12 @@ class cn_cp:
             column=1
         )
         #submit
-        self.submit_CN=Button(self.window,text="submit")
+        self.submit_CN=Button(self.window,text="submit",
+                              command=lambda: backend(self.window).change_name(
+            username=self.username_CN.get() ,
+            password=self.currentpass_CN.get(),
+            newusername=self.newusername.get(),label=self.showerror_CN,rturn=self.back_login
+        ))
         self.submit_CN.pack()
         Button(
             self.window,

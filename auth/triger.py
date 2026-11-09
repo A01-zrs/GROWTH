@@ -37,4 +37,46 @@ class backend(main):
             self.root.after(3000 ,lambda :label.config(text="") )
         elif sign_up_method==201:
                 label.config(text="please enter password correctly", fg="red")
-                self.root.after(3000 ,lambda :label.config(text="") )            
+                self.root.after(3000 ,lambda :label.config(text="") )
+
+    def change_name(self,username,newusername,password,label,rturn):
+
+                        if self.cn(username=username,username_check=newusername,password=password)==302:
+                            label.config(text="your name changed successfuly", fg="green")
+                            self.root.after(3000, rturn())
+                        elif self.cn(username=username,username_check=newusername,password=password)==301:
+                            label.config(text="username taken", fg="red")
+                            self.root.after(3000 ,lambda :label.config(text="") )
+                        else:
+                            label.config(text="user exist", fg="red")
+                            self.root.after(3000 ,lambda :label.config(text="") )
+                             
+
+    def change_pass(self,username,password,newpassword,con_newpassword,label,rturn):
+        if self.cp(username=username,
+                   password=password,
+                   npassword=newpassword,
+                   npassword_check=con_newpassword)==402:
+            label.config(text="your password changed successfuly", fg="green")
+            self.root.after(3000, rturn())
+        if self.cp(username=username,
+                   password=password,
+                   npassword=newpassword,
+                   npassword_check=con_newpassword)==401:                
+            label.config(text="password autorization failed", fg="red")
+            self.root.after(3000 ,lambda :label.config(text="") )  
+        else:
+            label.config(text="user exist", fg="red")
+            self.root.after(3000 ,lambda :label.config(text="") )
+                                       
+                             
+                 
+                             
+
+
+
+                              
+
+                    
+                              
+                            
