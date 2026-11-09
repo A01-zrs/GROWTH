@@ -2,6 +2,7 @@ from tkinter import *
 from tkinter import ttk
 import json
 from pathlib import Path
+from sqlite3 import *
 
 class goods:
     def __init__(self):
@@ -52,12 +53,34 @@ class goods:
 
 class sql_users:
     def __init__(self):
-        pass
+        self.conn=connect("data.db")
+        self.curser=self.conn.cursor()
+    def select(self):
+        return self.curser.execute("select username,status from users").fetchall()
+
+    def super_user(self,which):
+        self.curser.execute("""update users set status="superuser" where username=?""",(which,))
+        self.conn.commit()
+
+    def delete_user(self,which):
+        self.curser.execute("""delete from users  where username=?""",(which,))
+        self.conn.commit()
+        
+    def cur(self,listbox,typ):
+        username,status=listbox.get(listbox.curselection()).split(" : ")
+        if typ=="su":
+            if status != "superuser":
+                self.super_user(username)
+        elif typ=="delete":
+            self.delete_user(username)
+        
 
 
-class display(goods):
+
+class display(goods,):
     def __init__(self):
         super().__init__()
+        
         self.root=Tk()
         self.root.geometry("500x500")
         self.root.title("ADMIN ACCESS")
@@ -137,8 +160,9 @@ class display(goods):
         submit.pack()
 
     def show_goods(self):
+
         self.frame=Frame(self.root)
-        self.frame.pack()
+        self.frame.grid(column=0,row=0)
         self.listbox=Listbox(self.frame)
         self.listbox.pack()
         deletebtn=Button(
@@ -180,6 +204,24 @@ class display(goods):
             )
         cpbtn.pack()
 
+        self.userframe=Frame(self.root)
+        self.userframe.grid(row=0 ,column=2)
+        self.user_combo=Listbox(self.userframe)
+        self.user_combo.pack()
+        obj=sql_users()
+        Button(self.userframe,
+                text="su",command=lambda:(obj.cur(listbox=self.user_combo ,typ="su"),
+                                          self.userlistbox_reload())).pack()
+        Button(self.userframe ,
+                text="delete",command=lambda: (obj.cur(listbox=self.user_combo,typ="delete"),
+                                               self.userlistbox_reload())).pack()
+
+    def userlistbox_reload(self):
+        self.user_combo.delete(0,END)
+        counter = 0
+        for i in sql_users().select():  
+            self.user_combo.insert(END,f"{i[0]} : {i[1]}")
+
     def listbox_reload(self):
         self.listbox.delete(0,END)
         counter=0
@@ -195,6 +237,7 @@ class display(goods):
     def main(self):
         self.show_goods()
         self.listbox_reload()
+        self.userlistbox_reload()
         self.root.mainloop()
 
         

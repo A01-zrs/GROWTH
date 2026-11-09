@@ -64,10 +64,11 @@ class main:
             access_type=self.curser.execute(
                 "select status from users where username=?",
                 (username,)).fetchone()
-            if access_type!="superuser":
-                return 502
-            elif access_type=="superuser":
+            
+            if access_type[0]=="superuser":
                 return 501
+            elif access_type[0]!="superuser":
+                return 502
 
     def end(self):
         self.connected.close()

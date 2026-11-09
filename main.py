@@ -12,12 +12,14 @@ class luanch:
         obj.log()
         with open("status.txt","r") as file:
             status=int(file.read())
+        print(status)
         if status==11:
             pass
         elif status==502:
             user.local_user.display().main()
         elif status==501:
-            user.local_user.display().main()
+            admin.admin_product_MNG.display().main()
+            
 
         auth.loger.log().status(11)
         #now you have to make it choose the access
