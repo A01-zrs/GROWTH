@@ -5,13 +5,10 @@
                "password": ":)"
           },
           {
-               "name": "aaaa",
+               "name": "example",
                "password": "1234"
-          },
-          {
-               "name": "Aaaaa",
-               "password": ":)"
           }
+
      ],
      "goods": [
           {
