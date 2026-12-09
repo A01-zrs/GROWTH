@@ -1,0 +1,36 @@
+{
+     "user": [
+          {
+               "name": "ADMINSTRATOR",
+               "password": ":)"
+          },
+          {
+               "name": "aaaa",
+               "password": "1234"
+          },
+          {
+               "name": "Aaaaa",
+               "password": ":)"
+          }
+     ],
+     "goods": [
+          {
+               "coffee": 2
+          },
+          {
+               "late": 73
+          },
+          {
+               "americano": 127
+          },
+          {
+               "drink of day": 199
+          },
+          {
+               "cake": 33
+          },
+          {
+               "fanta": 39
+          }
+     ]
+}
